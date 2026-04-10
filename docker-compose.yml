@@ -1,0 +1,31 @@
+version: "3.9"
+
+services:
+  backend:
+    image: ${DOCKERHUB_USERNAME}/pharmacore-backend:latest
+    container_name: pharmacore-backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: 5000
+      MONGO_URI: ${MONGO_URI}
+      JWT_SECRET: ${JWT_SECRET}
+      NODE_ENV: production
+    networks:
+      - pharmacore-net
+
+  frontend:
+    image: ${DOCKERHUB_USERNAME}/pharmacore-frontend:latest
+    container_name: pharmacore-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - pharmacore-net
+
+networks:
+  pharmacore-net:
+    driver: bridge

@@ -1,0 +1,84 @@
+/* Sidebar styles — appended to index.css via this import */
+
+/* ── Login screen ────────────────────────────────────────── */
+#login-screen {
+  display: flex; align-items: center; justify-content: center;
+  height: 100vh; position: relative; overflow: hidden; background: var(--bg);
+}
+.login-bg-grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px; opacity: 0.5;
+}
+.login-bg-glow {
+  position: absolute; width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(47,128,237,0.08) 0%, transparent 65%);
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+}
+.login-card {
+  background: var(--bg2); border: 1px solid var(--border2); border-radius: var(--rl);
+  padding: 48px; width: 440px; position: relative; z-index: 1;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+}
+.login-brand  { display: flex; align-items: center; gap: 12px; margin-bottom: 36px; }
+.brand-mark   { width: 40px; height: 40px; background: var(--accent); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.brand-name   { font-size: 18px; font-weight: 600; letter-spacing: -0.3px; }
+.brand-name em { font-style: normal; color: var(--accent2); }
+.login-card h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 4px; }
+.login-card .sub { font-size: 14px; color: var(--text2); margin-bottom: 32px; }
+.fgroup       { margin-bottom: 18px; }
+.fgroup label { display: block; font-size: 11px; font-weight: 500; color: var(--text3); letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 6px; }
+.fgroup input, .fgroup select {
+  width: 100%; background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: var(--r); padding: 11px 14px; color: var(--text); font-size: 14px; outline: none;
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+.fgroup input:focus, .fgroup select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47,128,237,0.12); }
+.btn-login {
+  width: 100%; background: var(--accent); color: #fff; border: none;
+  border-radius: var(--r); padding: 12px; font-size: 14px; font-weight: 500;
+  cursor: pointer; transition: background var(--ease); margin-top: 6px;
+}
+.btn-login:hover    { background: #1a6fd6; }
+.btn-login:disabled { opacity: 0.6; cursor: not-allowed; }
+.login-hints  { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.hint-card    { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--r); padding: 10px 12px; cursor: pointer; transition: border-color var(--ease); }
+.hint-card:hover { border-color: var(--border2); }
+.hint-role    { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text3); margin-bottom: 2px; }
+.hint-cred    { font-size: 11px; color: var(--text2); font-family: var(--mono); }
+.h-admin  .hint-role { color: var(--purple2); }
+.h-pharm  .hint-role { color: var(--green2);  }
+.h-staff  .hint-role { color: var(--amber2);  }
+
+/* ── Sidebar ─────────────────────────────────────────────── */
+.sidebar {
+  width: var(--sw); background: var(--bg2); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; flex-shrink: 0; overflow-y: auto; overflow-x: hidden;
+}
+.sb-brand    { padding: 18px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+.sb-brandmark { width: 28px; height: 28px; background: var(--accent); border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.sb-brandname { font-size: 14px; font-weight: 600; letter-spacing: -0.2px; }
+.sb-brandname em { font-style: normal; color: var(--accent2); }
+.sb-user     { padding: 12px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+.sb-avatar   { width: 30px; height: 30px; border-radius: 50%; background: var(--bg4); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex-shrink: 0; }
+.sb-uname    { font-size: 12px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb-urole    { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.4px; margin-top: 1px; }
+.sb-nav      { flex: 1; padding: 8px; }
+.sb-section  { font-size: 10px; font-weight: 500; color: var(--text3); text-transform: uppercase; letter-spacing: 0.8px; padding: 10px 8px 4px; }
+.nav-item    {
+  display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 6px;
+  cursor: pointer; font-size: 13px; color: var(--text2); transition: all var(--ease); margin-bottom: 1px; user-select: none;
+}
+.nav-item:hover  { background: var(--bg3); color: var(--text); }
+.nav-item.active { background: var(--accentbg); color: var(--accent2); }
+.nav-item svg    { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.6; }
+.nav-item.active svg { opacity: 1; }
+.nav-nbadge  { margin-left: auto; background: var(--red); color: #fff; font-size: 9px; font-weight: 600; padding: 1px 5px; border-radius: 10px; font-family: var(--mono); }
+.sb-bottom   { padding: 10px; border-top: 1px solid var(--border); }
+.btn-logout  {
+  width: 100%; background: transparent; border: 1px solid var(--border);
+  border-radius: 6px; padding: 8px; color: var(--text3); font-size: 12px;
+  cursor: pointer; transition: all var(--ease); display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-logout:hover { background: var(--redbg); color: var(--red2); border-color: var(--red); }

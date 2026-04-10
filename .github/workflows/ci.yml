@@ -1,0 +1,30 @@
+name: CI — Trigger Jenkins
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  trigger-jenkins:
+    name: Trigger Jenkins Pipeline
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Jenkins build
+        run: |
+          curl -s -o response.txt -w "%{http_code}" \
+            --fail \
+            -X POST \
+            "${JENKINS_URL}/job/pharmacore-pipeline/build?token=${JENKINS_TOKEN}" \
+            --user "${JENKINS_USER}:${JENKINS_API_TOKEN}"
+        env:
+          JENKINS_URL: ${{ secrets.JENKINS_URL }}
+          JENKINS_TOKEN: ${{ secrets.JENKINS_JOB_TOKEN }}
+          JENKINS_USER: ${{ secrets.JENKINS_USER }}
+          JENKINS_API_TOKEN: ${{ secrets.JENKINS_API_TOKEN }}
+
+      - name: Show response
+        if: always()
+        run: cat response.txt 2>/dev/null || true
