@@ -95,7 +95,9 @@ pipeline {
 
     post {
         always {
-            sh 'docker logout || true'
+            node('built-in') {
+                sh 'docker logout || true'
+            }
         }
         success {
             echo "Pipeline succeeded — build #${env.BUILD_NUMBER} deployed."
