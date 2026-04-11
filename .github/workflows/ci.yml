@@ -14,22 +14,18 @@ jobs:
     steps:
       - name: Trigger Jenkins build
         run: |
-          echo "Connecting to: ${JENKINS_URL}"
-          echo "User: ${JENKINS_USER}"
-          HTTP_CODE=$(curl -s -o response.txt -w "%{http_code}" \
+          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" \
             -X POST \
-            "${JENKINS_URL}/job/pharmacore-pipeline/build?token=${JENKINS_TOKEN}" \
-            --user "${JENKINS_USER}:${JENKINS_API_TOKEN}")
+            "http://43.204.86.131:8080/job/pharmacore-pipeline/build?token=$JENKINS_JOB_TOKEN" \
+            --user "$JENKINS_USER:$JENKINS_API_TOKEN")
           echo "HTTP Status: $HTTP_CODE"
-          cat response.txt || true
-          if [ "$HTTP_CODE" -ge 200 ] && [ "$HTTP_CODE" -lt 300 ]; then
+          if [ "$HTTP_CODE" = "201" ]; then
             echo "Jenkins triggered successfully"
           else
             echo "Failed with HTTP $HTTP_CODE"
             exit 1
           fi
         env:
-          JENKINS_URL: ${{ secrets.JENKINS_URL }}
-          JENKINS_TOKEN: ${{ secrets.JENKINS_JOB_TOKEN }}
+          JENKINS_JOB_TOKEN: ${{ secrets.JENKINS_JOB_TOKEN }}
           JENKINS_USER: ${{ secrets.JENKINS_USER }}
           JENKINS_API_TOKEN: ${{ secrets.JENKINS_API_TOKEN }}
