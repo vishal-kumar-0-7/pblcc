@@ -74,9 +74,6 @@ pipeline {
 
         // ── 5. Deploy on AWS EC2 ──────────────────────────────────────────────
         stage('Deploy to EC2') {
-            when {
-                branch 'main'
-            }
             steps {
                 sshagent(credentials: ['ec2-ssh-key']) {
                     sh """
