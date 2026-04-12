@@ -75,17 +75,12 @@ pipeline {
         // ── 5. Deploy on AWS EC2 ──────────────────────────────────────────────
         stage('Deploy to EC2') {
             steps {
-                sshagent(credentials: ['ec2-ssh-key']) {
-                    sh """
-                        ssh -o StrictHostKeyChecking=no ubuntu@${EC2_HOST} '
-                            cd /home/ubuntu/pharmacore &&
-                            export DOCKERHUB_USERNAME=${DOCKERHUB_USERNAME} &&
-                            docker compose pull &&
-                            docker compose up -d --remove-orphans &&
-                            docker image prune -f
-                        '
-                    """
-                }
+                sh '''
+                    cd /home/ubuntu/pharmacore
+                    docker compose pull
+                    docker compose up -d --remove-orphans
+                    docker image prune -f
+                '''
             }
         }
     }
