@@ -76,7 +76,8 @@ pipeline {
         stage('Deploy to EC2') {
             steps {
                 sh '''
-                    cd /home/ubuntu/pharmacore
+                    cp /var/lib/jenkins/workspace/pharmacore-pipeline/docker-compose.yml /var/lib/jenkins/pharmacore/
+                    cd /var/lib/jenkins/pharmacore
                     docker compose pull
                     docker compose up -d --remove-orphans
                     docker image prune -f
